@@ -1,0 +1,9 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>تکمیل خرید</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>نام شما: <input type="text" name="name" required></label><br><br>
+    <button type="submit">ارسال سفارش</button>
+</form>
+{% endblock %}

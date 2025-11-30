@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>سبد خرید</h2>
+{% if cart_items %}
+    <table>
+        <thead>
+            <tr>
+                <th>محصول</th>
+                <th>تعداد</th>
+                <th>قیمت واحد</th>
+                <th>جمع کل</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.formatted_final_price }} تومان</td>
+                <td>{{ item.formatted_item_total }} تومان</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>جمع کل: {{ formatted_total }} تومان</h3>
+    <a href="{% url 'checkout' %}">تکمیل خرید</a>
+{% else %}
+    <p>سبد خرید شما خالی است.</p>
+{% endif %}
+{% endblock %}

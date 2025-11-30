@@ -1,0 +1,20 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+{% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 300px; margin: 10px 0;">
+{% endif %}
+<p>قیمت اصلی: {{ product.formatted_price }} تومان</p>
+{% if product.discount_percent > 0 %}
+    <p>تخفیف: {{ product.discount_percent }}%</p>
+    <p><strong>قیمت پس از تخفیف: {{ product.formatted_final_price }} تومان</strong></p>
+{% endif %}
+<p>موجودی: {{ product.stock }}</p>
+
+<form method="post" action="{% url 'add_to_cart' product.id %}">
+    {% csrf_token %}
+    <label>تعداد: <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+    <button type="submit">افزودن به سبد خرید</button>
+</form>
+<a href="{% url 'shop' %}">بازگشت به فروشگاه</a>
+{% endblock %}
